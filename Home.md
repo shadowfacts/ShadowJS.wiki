@@ -1,0 +1,1 @@
+Welcome to the ShadowJS wiki! Here you can find information about how to use ShadowJS to tweak Minecraft.
