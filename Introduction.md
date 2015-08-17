@@ -40,12 +40,23 @@ Most mods have separate names for every item and block, however some mods use 1 
 ```
 OpenComputers:item:29
 ```
-The mod id of OpenComputers is `OpenComputers`, the name of the item is `item` because OpenComputers uses 1 item with different damage values for every item it adds, and the damage value is `29` because the way OC differentiates the items is by giving every item with the name `item` a different damage value.
+The mod id of OpenComputers is `OpenComputers`, the name of the item is `item` because OpenComputers uses 1 item with different damage values for every item it adds, and the damage value is `29` because the way OC differentiates the items is by giving every item with the name `item` a different damage value. **These items are referred to has *multi-items***.
 
 ## Items and Blocks
 The core of ShadowJS lies with items and blocks. Items and blocks can be retrieved using the `Items.get` and `Blocks.get` respectively. There are a couple of variations of these methods, differentiated by the parameters they accept.
 
 ##### `Items.get(String modId, String id)` and `Blocks.get(String modId, String id)`
+These methods are the base methods, they accept the mod id and internal name of the block or item. These can be found using the `/hand` command (see the Locating Internal Names section).
+
+##### `Items.get(String id)` and `Blocks.get(String id)`
+These methods are convenience methods used to make retrieving vanilla Minecraft items easier. They simple call the above method with the `modId` of `"minecraft"` and the item/block id that's passed in.
+
+### Working with multi-items
+Items and blocks don't contain metadata, which is important when working with multi-items. To use multi-items you must use ItemStacks. ItemStacks, depsite the name, contain either an item or a block, as well as its metadata. Retreiving ItemStacks is very similar to retrieving blocks and items. For example, to retrieve the OpenComputers Tier 1 CPU from the Locating Internal Names example, we would call two methods:
+```
+var cpu = ItemStacks.get("OpenComputers", "item").setMetadata(29);
+```
+The variable `cpu` now contains the Tier 1 CPU from OpenComputers.
 
 
 [JavaScript]: https://developer.mozilla.org/en-US/docs/Web/JavaScript
