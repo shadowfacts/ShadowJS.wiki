@@ -24,5 +24,22 @@ Variables can be used to store things to make code cleaner if you're using it a 
 var cobblestone = Blocks.get("cobblestone");
 ```
 
+## Internal Names
+In ShadowJS scripts, blocks and items are not referred to by their in-game names (e.g. "Diamond Pickaxe"), they are instead referred to by their internal names, e.g. `diamond_pickaxe`. Internal names aren't language specific (although they're often in English) and don't have spaces or other special characters in them.
+
+### Locating Internal Names
+The easiest way to find the internal name of a block or item is to hold it in your hand and run the `/hand` command, provided by ShadowJS. `/hand` prints the mod id, internal name, and metadata value of the item being held in your hand in the format:
+```
+modid:name:metadata
+```
+For example, if you were to run `/hand` while holding 1 iron ingot in your hand, the output would be:
+```
+minecraft:iron_ingot:0
+```
+Most mods have separate names for every item and block, however some mods use 1 item name for every item in-game, e.g. [OpenComputers]. If you ran `/hand` while holding an OpenComputers Tier 1 CPU, the output would be:
+```
+OpenComputers:item:29
+```
+The mod id of OpenComputers is `OpenComputers`, the name of the item is `item` because OpenComputers uses 1 item with different damage values for every item it adds, and the damage value is `29` because the way OC differentiates the items is by giving every item with the name `item` a different damage value.
 
 [JavaScript]: https://developer.mozilla.org/en-US/docs/Web/JavaScript
