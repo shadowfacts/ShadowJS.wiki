@@ -42,4 +42,11 @@ OpenComputers:item:29
 ```
 The mod id of OpenComputers is `OpenComputers`, the name of the item is `item` because OpenComputers uses 1 item with different damage values for every item it adds, and the damage value is `29` because the way OC differentiates the items is by giving every item with the name `item` a different damage value.
 
+## Items and Blocks
+The core of ShadowJS lies with items and blocks. Items and blocks can be retrieved using the `Items.get` and `Blocks.get` respectively. There are a couple of variations of these methods, differentiated by the parameters they accept.
+
+##### `Items.get(String modId, String id)` and `Blocks.get(String modId, String id)`
+
+
 [JavaScript]: https://developer.mozilla.org/en-US/docs/Web/JavaScript
+[OpenComputers]: http://oc.cil.li/
