@@ -1,6 +1,6 @@
 ## Crafting Table
 ### Shapeless
-Shapeless recipes are added using `CraftingManager.registerShapelessRecipe(output, inputs...)`. The output can be an Item, Block, or an ItemStack. Each of the inputs can also be an Item, Block, or ItemStack. There must be at least 1 input, but not more than 9.
+Shapeless recipes are added using `CraftingManager.registerShapelessRecipe(output, inputs...)`. The output can be an Item, Block, or an ItemStack. Each of the inputs can also be an Item, Block, ItemStack, or **an OreDictionary name**. There must be at least 1 input, but not more than 9.
 #### Example
 ```
 CraftingManger.registerShapelessRecipe(Items.get("apple"), Items.get("wheat_seeds"), Items.get("carrot");
@@ -9,7 +9,7 @@ CraftingManger.registerShapelessRecipe(Items.get("apple"), Items.get("wheat_seed
 ![Shapeless 2](http://puu.sh/jKJfT.png)
 
 ### Shaped
-Shaped recipes are added using `CraftingManager.registerShapedRecipe`. This method takes 10 parameters. The first one is the output, and the latter 9 are the inputs. Each parameter can be a Item, Block, or ItemStack.
+Shaped recipes are added using `CraftingManager.registerShapedRecipe`. This method takes 10 parameters. The first one is the output, and the latter 9 are the inputs. The output must be an Item, Block, or ItemStack. The inputs can be an Item, Block, ItemStack, or **an OreDictionary name**.
 #### Example
 ```
 var carrot = Items.get("carrot");
