@@ -12,7 +12,7 @@ To use ShadowJS you'll need to create a file in `config/shadowfacts/scripts/` ca
 
 ### Printing
 The very first thing to do is print something to the console to make sure ShadowJS is loading our script. The `print(String msg)` function can be used to achieve this very easily. To `main.js` add a call to print a little message:
-```
+```js
 print("Hello from JavaScript!");
 ```
 Now, when you start up Minecraft, you'll see this message appear in the log.
@@ -20,7 +20,7 @@ Now, when you start up Minecraft, you'll see this message appear in the log.
 
 ### Variables
 Variables can be used to store things to make code cleaner if you're using it a lot. Variables are defined using the `var` keyword in JavaScript.
-```
+```js
 var cobblestone = Blocks.get("cobblestone");
 ```
 
@@ -29,15 +29,15 @@ In ShadowJS scripts, blocks and items are not referred to by their in-game names
 
 ### Locating Internal Names
 The easiest way to find the internal name of a block or item is to hold it in your hand and run the `/hand` command, provided by ShadowJS. `/hand` prints the mod id, internal name, and metadata value of the item being held in your hand in the format:
-```
+```js
 modid:name:metadata
 ```
 For example, if you were to run `/hand` while holding 1 iron ingot in your hand, the output would be:
-```
+```js
 minecraft:iron_ingot:0
 ```
 Most mods have separate names for every item and block, however some mods use 1 item name for every item in-game, e.g. [OpenComputers]. If you ran `/hand` while holding an OpenComputers Tier 1 CPU, the output would be:
-```
+```js
 OpenComputers:item:29
 ```
 The mod id of OpenComputers is `OpenComputers`, the name of the item is `item` because OpenComputers uses 1 item with different damage values for every item it adds, and the damage value is `29` because the way OC differentiates the items is by giving every item with the name `item` a different damage value. **These items are referred to has _multi-items_**.
@@ -53,7 +53,7 @@ These methods are convenience methods used to make retrieving vanilla Minecraft 
 
 ### Working with multi-items
 Items and blocks don't contain metadata, which is important when working with multi-items. To use multi-items you must use ItemStacks. ItemStacks, depsite the name, contain either an item or a block, as well as its metadata. Retreiving ItemStacks is very similar to retrieving blocks and items. For example, to retrieve the OpenComputers Tier 1 CPU from the Locating Internal Names example, we would call two methods:
-```
+```js
 var cpu = ItemStacks.get("OpenComputers", "item").setMetadata(29);
 ```
 The variable `cpu` now contains the Tier 1 CPU from OpenComputers.
