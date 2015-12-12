@@ -3,7 +3,7 @@ If you have a very large script it may be useful, for the purposes of code clean
 ```js
 ShadowJS.eval("furnace.js");
 ```
-This tells ShadowJS to parse and run the file called `furnace.js`. The path is automatically prefixed with `config/shadowdfacts/scripts/`, so there's no need to add that.
+This tells ShadowJS to parse and run the file called `furnace.js`. The path is automatically prefixed with `config/shadowfacts/scripts/`, so there's no need to add that.
 
 ## Directly Accessing Java Classes
 **Edit:** This has been removed, only ShadowJS classes may be accessed from scripts now. This is to prevent scripts from doing malicious things.
